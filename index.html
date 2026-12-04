@@ -1373,13 +1373,13 @@ function refreshHome() {
   $("p_title").textContent = H.pTitle;
   $("p_sub").textContent = H.pSub;
   ["rim", "jun", "song"].forEach(k => {
-    $("pc_" + k).innerHTML = `<span class="pe">${PROFILES[k].emoji}</span><b>${PROFILES[k].name}</b><span>${gradeText(k)}</span>`;
+    $("pc_" + k).innerHTML = `<span class="pe">${PROFILES[k].emoji}</span><b>${PROFILES[k].name}</b>`;
   });
   $("p_langKo").classList.toggle("on", lang === "ko");
   $("p_langTr").classList.toggle("on", lang === "tr");
   if (currentProfile) {
     $("h_title").textContent = H.welcome(PROFILES[currentProfile].name);
-    $("h_sub").textContent = `${PROFILES[currentProfile].name} · ${gradeText(currentProfile)}`;
+    $("h_sub").textContent = PROFILES[currentProfile].name;
     $("h_quiz").textContent = H.quiz;
     $("h_game").textContent = H.game;
     $("h_back").textContent = H.back;
