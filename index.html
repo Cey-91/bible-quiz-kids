@@ -90,6 +90,10 @@
   .btn.primary { background: #5f3dc4; color: #fff; }
   .btn { font-family: inherit; font-size: 0.95rem; padding: 10px 16px; border-radius: 10px; cursor: pointer; border: 2px solid #5f3dc4; background: #fff; color: #5f3dc4; }
   .levels .lv4 { background: #868e96; }
+  .qpic { font-size: 5rem; text-align: center; line-height: 1.2; margin-bottom: 10px; }
+  .opic { font-size: 3rem; display: block; line-height: 1.1; }
+  .opt.pic { padding: 12px 6px; }
+  .opt.pic small { font-size: 0.9rem; color: #495057; }
 </style>
 </head>
 <body>
@@ -1187,12 +1191,32 @@ function updateProgress() {
   $("progress").textContent = `${T().levelNames[levelIdx]} · ${T().progress} ${current + 1} / ${pool.length} · ${T().firstRight} ${right}`;
 }
 
+
+// ---- 림(유치원) 그림 자료: 질문 그림 + 보기 그림 ----
+const KIN_QPIC = ["❤️","🌍","👀","🌊🚢","👨‍👩‍👧🐶","💡","🌈","👶🐄","👶","⭐","👧🧒","🤗","🐑","🪨🏃","🪨🙏","👶🧺","🌊","🍞🍞🍞🍞🍞","🐳","🐟","🦁","5️⃣🍞","🌊🚶","⚰️✨","✨","🎣","🙏","🙏","📖","📖","💖","🐑","🔆","👼","📜🏔️","📜","🧥","🧑🤝🧑","👩","🤒"];
+const OPT_PIC = {
+  "하나님":"🙏","사람":"👤","동물":"🐶","해":"☀️",
+  "방주":"🚢","공":"⚽","자동차":"🚗","비행기":"✈️","빛":"💡","신발":"👟","장난감":"🧸",
+  "마구간(구유)":"🐄","궁전":"🏰","바다":"🌊","산":"⛰️","별":"⭐","구름":"☁️","무지개":"🌈",
+  "안아 주셨다":"🤗","꾸짖으셨다":"😠","무시하셨다":"🙈","떠나셨다":"🚶","골리앗":"👹","노아":"🧓","모세":"🧔","아담":"👨",
+  "갈대 상자":"📦","배":"⛵","바구니":"🧺","만나":"🍞","피자":"🍕","과자":"🍪","빵 조각":"🥖",
+  "큰 물고기":"🐳","사자":"🦁","곰":"🐻","뱀":"🐍","5개":"5️⃣","2개":"2️⃣","10개":"🔟","1개":"1️⃣",
+  "나사로":"⚰️","다니엘":"🦁","베드로":"🎣","다윗":"🎶","기도":"🙏","싸움":"🥊","도망":"🏃","잠자기":"😴",
+  "목자":"🐑","농부":"🌾","요리사":"👨‍🍳","의사":"🩺","예수님이 태어나셨다":"👶","비가 올 것이다":"🌧️","전쟁이 났다":"⚔️","시험이 있다":"📝",
+  "십계명":"📜","열 가지 음식":"🍽️","열 가지 노래":"🎵","열 가지 꽃":"🌸","용서했다":"🕊️","미워했다":"😠","때렸다":"👊","떠났다":"🚶",
+  "예수님":"👑","성경":"📖","하나님의 말씀":"📖","돈":"💰","선생님":"👩‍🏫","왕":"👑","친구":"🧑‍🤝‍🧑","텔레비전":"📺"
+};
+function isKinItem(item) { return currentProfile === "rim" && KIN.indexOf(item) >= 0; }
+function kinPic(item) { return KIN_QPIC[KIN.indexOf(item)] || ""; }
+
 function showQuestion(keepState) {
   if (!keepState) { attempts = 0; hintLevel = 0; locked = false; }
   const item = pool[current];
   const inf = info(item);
   updateProgress();
-  $("question").textContent = inf.question;
+  const picMode = isKinItem(item);
+  $("question").innerHTML = picMode ? `<div class="qpic">${kinPic(item)}</div><div>${inf.question}</div>` : "";
+  if (!picMode) $("question").textContent = inf.question;
   $("trNote").classList.toggle("hidden", !(lang === "tr" && !TR_ALL[item[1]]));
   $("feedback").textContent = attempts === 1 && !locked ? T().wrongOnce : "";
   $("feedback").style.color = "";
@@ -1211,6 +1235,7 @@ function showQuestion(keepState) {
       b.className = "opt";
       b.textContent = label;
       b.dataset.v = v;
+      if (picMode) { b.innerHTML = `<span class="opic">${v === "true" ? "⭕" : "❌"}</span>`; b.classList.add("pic"); }
       b.onclick = () => answer(v === "true");
       box.appendChild(b);
     });
@@ -1222,8 +1247,9 @@ function showQuestion(keepState) {
     shown.forEach(text => {
       const b = document.createElement("button");
       b.className = "opt";
-      b.textContent = text;
       b.dataset.v = text;
+      if (picMode) { b.innerHTML = `<span class="opic">${OPT_PIC[text] || "❓"}</span><small>${text}</small>`; b.classList.add("pic"); }
+      else b.textContent = text;
       b.onclick = () => answer(text);
       box.appendChild(b);
     });
