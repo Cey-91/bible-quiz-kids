@@ -1070,7 +1070,7 @@ Object.assign(TR_L1, {
 const TR_ALL = TR_L1;
 
 const ALL = LEVELS.map((arr, i) => arr.concat(EXTRA[i]).slice(0, 200));
-const ROUND = 20;
+const ROUND = 30;
 const I18N = {
   ko: {
     title: "📖 성경 퀴즈", menuSub: "단계를 고르세요. 한 판에 20문제를 풀어요.\n틀리면 한 번 더 기회가 있고, 💡 힌트를 볼 수 있어요.\n정답을 맞히면 바로 다음 문제로 넘어가요.",
@@ -1313,7 +1313,7 @@ function showResult() {
   ).join("");
 }
 
-$("langKo").onclick = () => 
+$("langKo").onclick = () => setLang("ko");
 $("langTr").onclick = () => setLang("tr");
 $("hintBtn").onclick = showHint;
 $("giveUpBtn").onclick = giveUp;
